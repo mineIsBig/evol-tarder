@@ -1,0 +1,25 @@
+purge_period: 24  # hours
+embargo_period: 12  # hours
+train_window: 720  # hours (30 days)
+test_window: 168  # hours (7 days)
+step_size: 24  # hours
+min_train_samples: 500
+max_train_samples: 5000
+n_folds: 5
+scoring: "sharpe"
+
+# Evolutionary Search
+search_iterations: 50
+population_size: 20
+mutation_rate: 0.1
+crossover_rate: 0.8
+elitism: 0.1
+
+# Feature Selection
+max_features: 50
+min_feature_importance: 0.01
+
+# Model Selection
+min_sharpe_ratio: 0.5
+max_drawdown_pct: 0.15
+min_profit_factor: 1.2
