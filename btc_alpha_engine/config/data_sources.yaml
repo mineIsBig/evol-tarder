@@ -1,0 +1,104 @@
+# Data Sources Configuration
+# Defines all external data sources and their parameters
+
+sources:
+  coinglass:
+    name: CoinGlass
+    base_url: https://open-api.coinglass.com/public/v2
+    websocket_url: wss://open-api.coinglass.com/ws
+    
+    # Rate limiting
+    rate_limit_per_minute: 60
+    rate_limit_per_second: 2
+    
+    # Retry configuration
+    max_retries: 3
+    retry_delay_seconds: 1.0
+    retry_backoff_multiplier: 2.0
+    
+    # Endpoints (documented from CoinGlass API)
+    endpoints:
+      funding_ohlc:
+        path: /funding/ohlc
+        method: GET
+        description: Historical funding rate OHLC data
+        
+      open_interest_ohlc:
+        path: /open-interest/ohlc
+        method: GET
+        description: Open interest OHLC data
+        
+      liquidation_history:
+        path: /liquidation/history
+        method: GET
+        description: Liquidation history data
+        
+      long_short_ratio:
+        path: /long-short/ratio
+        method: GET
+        description: Long/short ratio data
+        
+      taker_buy_sell:
+        path: /taker-buy-sell
+        method: GET
+        description: Taker buy/sell volume data
+        
+      exchange_flow:
+        path: /exchange-flow
+        method: GET
+        description: Exchange inflow/outflow data
+    
+    # Data retention
+    retention_days: 365
+    
+    # Update frequency
+    update_interval_minutes: 60
+
+  hyperliquid:
+    name: Hyperliquid
+    base_url: https://api.hyperliquid.xyz
+    websocket_url: wss://api.hyperliquid.xyz/ws
+    
+    # Rate limiting
+    rate_limit_per_minute: 120
+    rate_limit_per_second: 5
+    
+    # Endpoints
+    endpoints:
+      info:
+        path: /info
+        method: POST
+        description: General exchange info
+        
+      exchange:
+        path: /exchange
+        method: POST
+        description: Trading operations
+        
+      candles:
+        path: /candles
+        method: POST
+        description: Historical candle data
+    
+    # WebSocket channels
+    websocket_channels:
+      - trades
+      - order_book
+      - user_events
+      - candle
+    
+    # Update frequency
+    update_interval_seconds: 1
+
+# Data validation rules
+validation:
+  max_missing_bars_ratio: 0.05
+  max_price_change_pct: 0.50
+  min_volume: 0.0
+  
+# Resampling configuration
+resampling:
+  target_timezone: UTC
+  align_to_hour: true
+  fill_missing_method: forward_fill
+  max_gap_fill_hours: 2

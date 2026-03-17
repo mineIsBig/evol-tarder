@@ -1,0 +1,45 @@
+# Asset Configuration for BTC Alpha Engine
+# Defines the assets to trade and their parameters
+
+assets:
+  BTC:
+    symbol: BTC
+    base_asset: BTC
+    quote_asset: USD
+    exchange_symbol: BTC-USD
+    coinglass_symbol: BTC
+    
+    # Trading parameters
+    min_order_size: 0.001
+    max_order_size: 100.0
+    price_precision: 2
+    size_precision: 6
+    
+    # Risk parameters
+    max_position_size_usd: 10000.0
+    max_leverage: 3.0
+    margin_mode: cross
+    
+    # Data parameters
+    primary_timeframe: 1h
+    supported_timeframes:
+      - 1h
+      - 4h
+      - 8h
+      - 12h
+      - 1d
+    
+    # Feature parameters
+    volatility_lookback: 24
+    trend_lookback: 48
+    
+    # Model horizons (in hours)
+    prediction_horizons:
+      - 1
+      - 4
+      - 8
+      - 12
+      - 24
+
+# Default asset for single-asset mode
+default_asset: BTC

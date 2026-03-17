@@ -1,0 +1,142 @@
+# Walk-Forward Analysis Configuration
+# Defines parameters for walk-forward validation and backtesting
+
+# =============================================================================
+# Walk-Forward Parameters
+# =============================================================================
+walk_forward:
+  # Training window size (hours)
+  train_window_hours: 720  # 30 days
+  
+  # Test window size (hours)
+  test_window_hours: 168   # 7 days
+  
+  # Step size between folds (hours)
+  step_hours: 168          # 7 days
+  
+  # Minimum number of folds required
+  min_folds: 5
+  
+  # Maximum number of folds
+  max_folds: 20
+
+# =============================================================================
+# Purge and Embargo Configuration
+# =============================================================================
+purge_embargo:
+  # Purge period after training before testing (hours)
+  # Prevents leakage from overlapping features
+  purge_hours: 24
+  
+  # Embargo period at the end of test set (hours)
+  # Prevents leakage from overlapping labels
+  embargo_hours: 24
+  
+  # Minimum gap between train and test (hours)
+  min_gap_hours: 1
+
+# =============================================================================
+# Cross-Validation Configuration
+# =============================================================================
+cross_validation:
+  # Number of CV folds for hyperparameter tuning
+  n_splits: 5
+  
+  # Shuffle data before splitting
+  shuffle: false
+  
+  # Purge/embargo for CV
+  use_purged_cv: true
+
+# =============================================================================
+# Backtest Configuration
+# =============================================================================
+backtest:
+  # Initial capital
+  initial_capital: 100000.0
+  
+  # Commission per trade (percentage)
+  commission_pct: 0.001   # 0.1%
+  
+  # Slippage model
+  slippage_model: fixed
+  slippage_pct: 0.0005     # 0.05%
+  
+  # Market impact model
+  market_impact_model: square_root
+  market_impact_coefficient: 0.1
+  
+  # Minimum data points required for backtest
+  min_data_points: 1000
+
+# =============================================================================
+# Performance Metrics
+# =============================================================================
+metrics:
+  # Return metrics
+  - total_return
+  - annualized_return
+  - cumulative_return
+  
+  # Risk metrics
+  - volatility
+  - max_drawdown
+  - calmar_ratio
+  
+  # Risk-adjusted metrics
+  - sharpe_ratio
+  - sortino_ratio
+  - information_ratio
+  
+  # Trade metrics
+  - win_rate
+  - profit_factor
+  - avg_win_loss_ratio
+  - expectancy
+  
+  # Distribution metrics
+  - skewness
+  - kurtosis
+  - value_at_risk_95
+  - conditional_var_95
+
+# =============================================================================
+# Model Selection Criteria
+# =============================================================================
+selection:
+  # Primary metric for model selection
+  primary_metric: sharpe_ratio
+  
+  # Minimum threshold for primary metric
+  min_primary_metric: 0.5
+  
+  # Secondary metrics (must all pass)
+  secondary_metrics:
+    max_drawdown:
+      max: 0.15
+    profit_factor:
+      min: 1.2
+    win_rate:
+      min: 0.45
+  
+  # Stability requirement (coefficient of variation across folds)
+  max_cv_stability: 0.3
+
+# =============================================================================
+# Report Generation
+# =============================================================================
+reports:
+  # Generate detailed fold reports
+  generate_fold_reports: true
+  
+  # Generate equity curve plots
+  generate_equity_curves: true
+  
+  # Generate trade list
+  generate_trade_list: true
+  
+  # Output directory
+  output_dir: ./reports/walk_forward
+  
+  # Report format
+  format: html

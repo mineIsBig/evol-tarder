@@ -1,0 +1,205 @@
+# Live Trading Configuration
+# Defines parameters for live trading, paper trading, and shadow trading
+
+# =============================================================================
+# Trading Mode Configuration
+# =============================================================================
+trading_mode:
+  # Master switch for live trading
+  # WARNING: Set to true ONLY when you intend to trade with real funds
+  live_trading_enabled: false
+  
+  # Paper trading mode (simulated trades, no real money)
+  paper_mode: true
+  
+  # Shadow trading mode (tracks live signals without executing)
+  shadow_mode: false
+  
+  # Require manual confirmation for live trades
+  require_manual_confirmation: true
+
+# =============================================================================
+# Execution Configuration
+# =============================================================================
+execution:
+  # Default order type
+  default_order_type: limit
+  
+  # Time in force
+  time_in_force: gtc
+  
+  # Post-only flag (maker orders only)
+  post_only: true
+  
+  # Reduce-only flag for closing positions
+  reduce_only: false
+  
+  # Order retry configuration
+  max_retries: 3
+  retry_delay_seconds: 1
+  
+  # Order timeout
+  order_timeout_seconds: 30
+
+# =============================================================================
+# Position Management
+# =============================================================================
+position_management:
+  # Rebalance threshold (trigger rebalance when deviation exceeds this)
+  rebalance_threshold_pct: 0.05
+  
+  # Maximum rebalance frequency (hours)
+  min_rebalance_interval_hours: 1
+  
+  # Allow position increases
+  allow_position_increases: true
+  
+  # Allow position decreases
+  allow_position_decreases: true
+
+# =============================================================================
+# Stop Loss Configuration
+# =============================================================================
+stop_loss:
+  enabled: true
+  
+  # Stop loss type: fixed, trailing, or volatility_based
+  type: volatility_based
+  
+  # Fixed stop loss percentage
+  fixed_stop_pct: 0.02
+  
+  # Trailing stop configuration
+  trailing_stop:
+    activation_pct: 0.01
+    trail_pct: 0.015
+  
+  # Volatility-based stop configuration
+  volatility_stop:
+    multiplier: 2.0
+    lookback_hours: 24
+
+# =============================================================================
+# Take Profit Configuration
+# =============================================================================
+take_profit:
+  enabled: true
+  
+  # Take profit type: fixed, trailing, or bracket
+  type: bracket
+  
+  # Fixed take profit percentage
+  fixed_profit_pct: 0.04
+  
+  # Risk:Reward ratio for bracket orders
+  risk_reward_ratio: 2.0
+
+# =============================================================================
+# Signal Configuration
+# =============================================================================
+signals:
+  # Minimum confidence threshold for signals
+  min_confidence: 0.55
+  
+  # Minimum consensus across horizons
+  min_consensus_pct: 0.6
+  
+  # Signal aggregation method: average, weighted, or majority
+  aggregation_method: weighted
+  
+  # Recent OOS Sharpe lookback for weighting
+  sharpe_lookback_days: 30
+  
+  # Signal stale threshold (hours)
+  signal_stale_threshold_hours: 2
+
+# =============================================================================
+# Sizing Configuration
+# =============================================================================
+sizing:
+  # Base position size as percentage of equity
+  base_position_size_pct: 0.10
+  
+  # Volatility adjustment
+  volatility_adjustment: true
+  
+  # Drawdown adjustment
+  drawdown_adjustment: true
+  
+  # Confidence-based scaling
+  confidence_scaling: true
+  
+  # Minimum position size (in USD)
+  min_position_size_usd: 100.0
+  
+  # Maximum position size (in USD)
+  max_position_size_usd: 10000.0
+
+# =============================================================================
+# Scheduling Configuration
+# =============================================================================
+scheduler:
+  # Trading decision interval (minutes)
+  decision_interval_minutes: 60
+  
+  # Risk check interval (seconds)
+  risk_check_interval_seconds: 30
+  
+  # Position sync interval (seconds)
+  position_sync_interval_seconds: 60
+  
+  # Daily reset time (UTC)
+  daily_reset_hour: 0
+  daily_reset_minute: 0
+
+# =============================================================================
+# Data Configuration
+# =============================================================================
+data:
+  # Minimum data freshness (seconds)
+  max_data_age_seconds: 300
+  
+  # Require complete data before trading
+  require_complete_data: true
+  
+  # Fallback to stale data if fresh data unavailable
+  allow_stale_data: false
+  
+  # Stale data threshold (minutes)
+  stale_data_threshold_minutes: 10
+
+# =============================================================================
+# Health Checks
+# =============================================================================
+health_checks:
+  enabled: true
+  
+  # Health check interval (seconds)
+  check_interval_seconds: 60
+  
+  # Maximum allowed latency (milliseconds)
+  max_latency_ms: 1000
+  
+  # Maximum allowed error rate
+  max_error_rate: 0.05
+  
+  # Actions on health check failure
+  on_failure:
+    log_warning: true
+    pause_trading: true
+    send_alert: true
+
+# =============================================================================
+# Telemetry
+# =============================================================================
+telemetry:
+  enabled: true
+  
+  # Metrics collection interval (seconds)
+  metrics_interval_seconds: 60
+  
+  # Log level for trading events
+  log_level: INFO
+  
+  # Store detailed trade logs
+  detailed_logging: true

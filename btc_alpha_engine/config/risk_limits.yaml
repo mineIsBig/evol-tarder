@@ -1,0 +1,154 @@
+# Risk Limits Configuration
+# Defines all risk management rules and limits
+
+# =============================================================================
+# Account-Level Risk Limits
+# =============================================================================
+account:
+  # Daily loss limit: Account equity cannot drop more than 5% from day's opening equity
+  daily_loss_limit_pct: 0.05
+  
+  # EOD trailing loss limit: EOD equity cannot drop more than 5% from EOD high water mark
+  eod_trailing_loss_limit_pct: 0.05
+  
+  # Maximum drawdown from peak equity
+  max_drawdown_pct: 0.15
+  
+  # Trading day reset time (UTC)
+  trading_day_reset_hour: 0
+  trading_day_reset_minute: 0
+  
+  # Actions on breach
+  flatten_on_breach: true
+  disable_trading_on_breach: true
+  notify_on_breach: true
+  
+  # Cooldown period after breach (hours)
+  breach_cooldown_hours: 24
+
+# =============================================================================
+# Position-Level Risk Limits
+# =============================================================================
+position:
+  # Maximum position size as percentage of equity
+  max_position_size_pct_of_equity: 0.10
+  
+  # Maximum position size in USD
+  max_position_size_usd: 10000.0
+  
+  # Maximum leverage
+  max_leverage: 3.0
+  
+  # Position concentration limit (max % of portfolio in single position)
+  max_concentration_pct: 0.30
+
+# =============================================================================
+# Order-Level Risk Limits
+# =============================================================================
+order:
+  # Maximum order size
+  max_order_size_usd: 5000.0
+  
+  # Maximum slippage allowed (percentage)
+  max_slippage_pct: 0.005
+  
+  # Order timeout (seconds)
+  order_timeout_seconds: 30
+  
+  # Maximum open orders per symbol
+  max_open_orders_per_symbol: 5
+
+# =============================================================================
+# Portfolio-Level Risk Limits
+# =============================================================================
+portfolio:
+  # Maximum gross exposure (long + short)
+  max_gross_exposure_pct: 1.5
+  
+  # Maximum net exposure (long - short)
+  max_net_exposure_pct: 1.0
+  
+  # Correlation threshold for position sizing
+  correlation_threshold: 0.7
+  
+  # Volatility target (annualized)
+  volatility_target: 0.20
+
+# =============================================================================
+# Drawdown Protection Rules
+# =============================================================================
+drawdown_protection:
+  # Enable drawdown-based position sizing
+  enabled: true
+  
+  # Reduce position size when drawdown exceeds threshold
+  drawdown_thresholds:
+    - threshold_pct: 0.05
+      position_size_multiplier: 0.8
+    - threshold_pct: 0.10
+      position_size_multiplier: 0.5
+    - threshold_pct: 0.15
+      position_size_multiplier: 0.0
+  
+  # Minimum position size multiplier
+  min_position_size_multiplier: 0.1
+
+# =============================================================================
+# Volatility-Based Sizing
+# =============================================================================
+volatility_sizing:
+  enabled: true
+  
+  # Volatility lookback period (hours)
+  lookback_hours: 24
+  
+  # Target volatility (annualized)
+  target_volatility: 0.20
+  
+  # Maximum position size multiplier based on volatility
+  max_volatility_multiplier: 2.0
+  
+  # Minimum position size multiplier based on volatility
+  min_volatility_multiplier: 0.5
+
+# =============================================================================
+# Kill Switch Configuration
+# =============================================================================
+kill_switch:
+  # Enable kill switch
+  enabled: true
+  
+  # Triggers
+  triggers:
+    daily_loss_breach: true
+    eod_trailing_loss_breach: true
+    max_drawdown_breach: true
+    consecutive_losses: 5
+    technical_error_rate: 0.10
+    
+  # Actions
+  actions:
+    cancel_all_orders: true
+    flatten_positions: true
+    disable_trading: true
+    send_alert: true
+    
+  # Manual override
+  allow_manual_override: true
+  override_requires_confirmation: true
+
+# =============================================================================
+# Risk Check Intervals
+# =============================================================================
+monitoring:
+  # Account equity check interval (seconds)
+  equity_check_interval_seconds: 30
+  
+  # Position check interval (seconds)
+  position_check_interval_seconds: 60
+  
+  # Risk limit check interval (seconds)
+  risk_limit_check_interval_seconds: 30
+  
+  # Logging interval (seconds)
+  logging_interval_seconds: 300

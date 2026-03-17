@@ -1,0 +1,289 @@
+# Model Registry Configuration
+# Defines model types, hyperparameters, and registry settings
+
+registry:
+  # Storage settings
+  storage_path: ./models
+  max_models_per_type: 10
+  retention_days: 90
+  
+  # Model promotion criteria
+  promotion:
+    min_sharpe_ratio: 0.5
+    min_sortino_ratio: 0.7
+    max_drawdown_pct: 0.15
+    min_profit_factor: 1.2
+    min_win_rate: 0.45
+    required_folds: 5
+
+# Model types and their configurations
+model_types:
+  logistic_regression:
+    name: Logistic Regression
+    module: models.baseline
+    class: LogisticRegressionModel
+    enabled: true
+    
+    hyperparameters:
+      C:
+        type: float
+        range: [0.001, 0.01, 0.1, 1.0, 10.0]
+        default: 1.0
+      penalty:
+        type: choice
+        options: [l1, l2, elasticnet]
+        default: l2
+      solver:
+        type: choice
+        options: [lbfgs, liblinear, saga]
+        default: lbfgs
+      max_iter:
+        type: int
+        range: [100, 500, 1000]
+        default: 1000
+      class_weight:
+        type: choice
+        options: [null, balanced]
+        default: balanced
+
+  elastic_net:
+    name: Elastic Net
+    module: models.baseline
+    class: ElasticNetModel
+    enabled: true
+    
+    hyperparameters:
+      alpha:
+        type: float
+        range: [0.0001, 0.001, 0.01, 0.1, 1.0]
+        default: 0.01
+      l1_ratio:
+        type: float
+        range: [0.0, 0.25, 0.5, 0.75, 1.0]
+        default: 0.5
+      max_iter:
+        type: int
+        range: [1000, 5000, 10000]
+        default: 10000
+
+  random_forest:
+    name: Random Forest
+    module: models.baseline
+    class: RandomForestModel
+    enabled: true
+    
+    hyperparameters:
+      n_estimators:
+        type: int
+        range: [50, 100, 200, 500]
+        default: 100
+      max_depth:
+        type: choice
+        options: [5, 10, 15, 20, null]
+        default: 10
+      min_samples_split:
+        type: int
+        range: [2, 5, 10]
+        default: 5
+      min_samples_leaf:
+        type: int
+        range: [1, 2, 4]
+        default: 2
+      class_weight:
+        type: choice
+        options: [null, balanced]
+        default: balanced
+
+  gradient_boosting:
+    name: Gradient Boosting
+    module: models.baseline
+    class: GradientBoostingModel
+    enabled: true
+    
+    hyperparameters:
+      n_estimators:
+        type: int
+        range: [50, 100, 200]
+        default: 100
+      learning_rate:
+        type: float
+        range: [0.01, 0.05, 0.1, 0.2]
+        default: 0.1
+      max_depth:
+        type: int
+        range: [3, 5, 7, 10]
+        default: 5
+      subsample:
+        type: float
+        range: [0.6, 0.8, 1.0]
+        default: 0.8
+
+  lightgbm:
+    name: LightGBM
+    module: models.boosting
+    class: LightGBMModel
+    enabled: true
+    requires_package: lightgbm
+    
+    hyperparameters:
+      n_estimators:
+        type: int
+        range: [50, 100, 200, 500]
+        default: 100
+      learning_rate:
+        type: float
+        range: [0.01, 0.05, 0.1]
+        default: 0.05
+      max_depth:
+        type: int
+        range: [-1, 5, 10, 15]
+        default: -1
+      num_leaves:
+        type: int
+        range: [31, 50, 100]
+        default: 31
+      subsample:
+        type: float
+        range: [0.6, 0.8, 1.0]
+        default: 0.8
+      colsample_bytree:
+        type: float
+        range: [0.6, 0.8, 1.0]
+        default: 0.8
+      reg_alpha:
+        type: float
+        range: [0.0, 0.1, 1.0]
+        default: 0.0
+      reg_lambda:
+        type: float
+        range: [0.0, 0.1, 1.0]
+        default: 0.0
+
+  xgboost:
+    name: XGBoost
+    module: models.boosting
+    class: XGBoostModel
+    enabled: true
+    requires_package: xgboost
+    
+    hyperparameters:
+      n_estimators:
+        type: int
+        range: [50, 100, 200]
+        default: 100
+      learning_rate:
+        type: float
+        range: [0.01, 0.05, 0.1]
+        default: 0.05
+      max_depth:
+        type: int
+        range: [3, 5, 7, 10]
+        default: 5
+      subsample:
+        type: float
+        range: [0.6, 0.8, 1.0]
+        default: 0.8
+      colsample_bytree:
+        type: float
+        range: [0.6, 0.8, 1.0]
+        default: 0.8
+      reg_alpha:
+        type: float
+        range: [0.0, 0.1, 1.0]
+        default: 0.0
+      reg_lambda:
+        type: float
+        range: [0.0, 0.1, 1.0]
+        default: 1.0
+
+  sequence_model:
+    name: Sequence Model (PyTorch)
+    module: models.sequence
+    class: SequenceModel
+    enabled: false
+    requires_package: torch
+    
+    hyperparameters:
+      hidden_size:
+        type: int
+        range: [64, 128, 256]
+        default: 128
+      num_layers:
+        type: int
+        range: [1, 2, 3]
+        default: 2
+      dropout:
+        type: float
+        range: [0.0, 0.2, 0.5]
+        default: 0.2
+      learning_rate:
+        type: float
+        range: [0.001, 0.0001]
+        default: 0.001
+      batch_size:
+        type: int
+        range: [32, 64, 128]
+        default: 64
+      epochs:
+        type: int
+        range: [10, 20, 50]
+        default: 20
+
+# Feature subsets for evolutionary search
+feature_subsets:
+  price_only:
+    - price_return_1h
+    - price_return_4h
+    - price_return_24h
+    - volatility_24h
+    - trend_48h
+    
+  funding_focused:
+    - funding_rate
+    - funding_zscore
+    - funding_change_1h
+    - funding_persistence
+    
+  oi_focused:
+    - open_interest
+    - oi_change_1h
+    - oi_change_24h
+    - oi_acceleration
+    - oi_price_divergence
+    
+  liquidation_focused:
+    - liquidation_volume
+    - liquidation_imbalance
+    - liquidation_shock
+    - liquidation_cascade
+    
+  sentiment_focused:
+    - long_short_ratio
+    - top_trader_long_short
+    - taker_buy_sell_ratio
+    - taker_flow_divergence
+    
+  full_feature_set:
+    - all
+
+# Evolutionary search configuration
+evolutionary_search:
+  enabled: true
+  population_size: 20
+  generations: 10
+  crossover_rate: 0.7
+  mutation_rate: 0.2
+  elitism_count: 3
+  
+  # Constraints
+  max_features: 50
+  min_features: 5
+  
+  # Early stopping
+  early_stopping_rounds: 3
+  min_improvement: 0.01
+
+# Calibration settings
+calibration:
+  method: isotonic
+  cv_folds: 5
