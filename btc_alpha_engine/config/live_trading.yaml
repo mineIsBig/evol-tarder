@@ -1,0 +1,27 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+
+# Paper trading settings
+paper_trading:
+  initial_capital: 100000.0
+  commission_rate: 0.0005  # 5 bps
+  slippage_model: "fixed"
+  slippage_bps: 2.0
+
+# Shadow trading settings
+shadow_trading:
+  enabled: false
+  log_only: true
+  compare_to_live: false
+
+# Health checks
+health_checks:
+  enabled: true
+  check_interval: 60  # seconds
+  max_data_delay_minutes: 15
+  max_signal_age_minutes: 65
