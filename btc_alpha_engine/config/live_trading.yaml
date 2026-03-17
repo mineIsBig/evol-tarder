@@ -1,0 +1,13 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+inference_interval: 3600
+risk_check_interval: 300
+utc_reset_hour: 0
+model_refresh_interval: 86400
+max_orders_per_hour: 10
+signal_threshold: 0.6
+min_confidence: 0.55
+enable_telemetry: true
+health_check_interval: 60
+emergency_stop_enabled: true

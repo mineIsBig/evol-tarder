@@ -1,0 +1,13 @@
+purge_period: 24
+embargo_period: 12
+train_window: 720
+test_window: 168
+step_size: 24
+min_train_samples: 500
+max_train_samples: 5000
+n_folds: 5
+scoring: "sharpe"
+min_sharpe_threshold: 0.5
+min_profit_factor: 1.2
+max_breach_rate: 0.05
+validation_metric: "risk_adjusted_return"
