@@ -1,0 +1,23 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+enable_shadow_mode: false
+
+# Loop intervals
+inference_interval_seconds: 3600  # 1 hour
+risk_check_interval_seconds: 300  # 5 minutes
+utc_reset_hour: 0
+model_refresh_interval_seconds: 86400  # 24 hours
+
+# Health checks
+health_check_interval_seconds: 60
+max_staleness_seconds: 300  # 5 minutes
+
+# Telemetry
+enable_telemetry: true
+telemetry_flush_interval_seconds: 60
+
+# Emergency settings
+emergency_flatten_on_disconnect: true
+max_order_retries: 3
+order_timeout_seconds: 30

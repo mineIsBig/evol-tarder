@@ -1,0 +1,21 @@
+purge_period_hours: 24  # Hours to purge after train end
+embargo_period_hours: 12  # Hours to embargo after test start
+train_window_hours: 720  # 30 days
+test_window_hours: 168  # 7 days
+step_size_hours: 24  # Daily steps
+min_train_samples: 500
+max_train_samples: 5000
+n_folds: 5
+scoring_metric: "sharpe"
+min_sharpe_threshold: 0.5
+min_samples_per_class: 50
+
+# Purge/embargo configuration
+overlap_check: true
+leakage_detection: true
+
+# Evolutionary search constraints
+max_features: 50
+min_features: 5
+feature_selection_method: "recursive"
+hyperparameter_budget: 100  # Max configurations to try
