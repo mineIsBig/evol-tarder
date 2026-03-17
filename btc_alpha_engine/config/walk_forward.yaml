@@ -1,0 +1,26 @@
+purge_period: 24  # hours
+embargo_period: 12  # hours
+train_window: 720  # hours (30 days)
+test_window: 168  # hours (7 days)
+step_size: 24  # hours
+min_train_samples: 500
+max_train_samples: 5000
+n_folds: 5
+scoring: "sharpe"
+
+# Purged cross-validation parameters
+min_purge_gap: 6  # hours between train and test
+embargo_pct: 0.05  # 5% embargo on test set
+
+# Model selection criteria
+min_sharpe_ratio: 0.5
+max_drawdown_pct: 0.15
+min_profit_factor: 1.2
+min_win_rate: 0.45
+
+# Evolutionary search constraints
+max_models_per_generation: 10
+max_generations: 5
+mutation_rate: 0.1
+crossover_rate: 0.7
+early_stopping_rounds: 3
