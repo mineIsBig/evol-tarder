@@ -1,0 +1,11 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+max_slippage_bps: 10  # maximum acceptable slippage in basis points
+order_timeout_seconds: 30
+emergency_cancel_on_error: true
+health_check_interval: 60

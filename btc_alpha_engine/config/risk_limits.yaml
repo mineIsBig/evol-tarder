@@ -1,0 +1,13 @@
+daily_loss_limit: 0.05  # 5%
+eod_trailing_loss_limit: 0.05  # 5%
+max_position_size: 0.1  # 10% of equity
+max_leverage: 5.0
+min_equity_headroom: 0.02  # 2%
+volatility_lookback: 24  # hours
+position_sizing_method: "volatility_adjusted"
+max_drawdown_pct: 0.15  # 15% max total drawdown
+max_trades_per_day: 50
+min_signal_confidence: 0.55
+kill_switch_enabled: true
+auto_flatten_on_breach: true
+cooldown_period_hours: 24
