@@ -1,0 +1,22 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+
+# Timing
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+
+# Safety limits
+max_order_size_usd: 10000.0
+max_daily_volume_pct: 0.01  # 1% of daily volume
+
+# Emergency settings
+emergency_flatten_on_error: true
+max_consecutive_errors: 3
+error_cooldown_seconds: 300
+
+# Telemetry
+telemetry_enabled: true
+telemetry_interval: 60  # seconds
