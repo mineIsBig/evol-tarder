@@ -1,0 +1,9 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+signal_threshold: 0.6  # minimum confidence for trading
+max_open_positions: 1  # max concurrent positions
