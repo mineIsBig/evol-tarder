@@ -1,0 +1,14 @@
+# Asset configuration for BTC Alpha Engine
+# Defines trading instruments and their properties
+
+btc:
+  symbol: "BTC"
+  base_currency: "BTC"
+  quote_currency: "USD"
+  exchange: "hyperliquid"
+  tick_size: 0.1
+  lot_size: 0.001
+  min_order_size: 0.001
+  max_leverage: 10.0
+  is_active: true
+  description: "Bitcoin perpetual futures"

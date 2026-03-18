@@ -1,0 +1,50 @@
+# Live trading configuration for BTC Alpha Engine
+# WARNING: These settings affect real money when LIVE_TRADING_ENABLED=true
+
+# Feature flags - SAFETY FIRST
+live_trading_enabled: false  # MUST be explicitly enabled
+paper_mode: true  # Run in paper mode by default
+flatten_on_breach: true  # Close positions on risk breach
+
+# Timing intervals (in seconds)
+inference_interval: 3600  # 1 hour - how often to run inference
+risk_check_interval: 300  # 5 minutes - how often to check risk limits
+account_sync_interval: 60  # 1 minute - how often to sync account state
+model_refresh_interval: 86400  # 24 hours - how often to refresh models
+
+# UTC day reset
+utc_reset_hour: 0  # Midnight UTC
+
+# Signal thresholds
+signal_thresholds:
+  min_probability: 0.55  # Minimum probability to trade
+  min_consensus: 0.6  # Minimum consensus across horizons
+  min_sharpe: 0.5  # Minimum recent Sharpe for model weighting
+
+# Order execution
+execution:
+  order_type: "market"  # Options: market, limit
+  time_in_force: "GTC"  # Good till canceled
+  max_order_retries: 3
+  order_timeout: 30  # seconds
+
+# Position management
+position_management:
+  rebalance_threshold: 0.05  # Rebalance if target drift > 5%
+  partial_exit_enabled: true
+  trailing_stop_enabled: false
+
+# Health checks
+health_checks:
+  enabled: true
+  check_interval: 60  # seconds
+  max_staleness: 300  # 5 minutes - max age of data
+  required_data_sources: ["coinglass", "hyperliquid"]
+
+# Telemetry and monitoring
+telemetry:
+  enabled: true
+  metrics_interval: 60  # seconds
+  log_signals: true
+  log_positions: true
+  log_account_state: true

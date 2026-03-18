@@ -1,0 +1,41 @@
+# Walk-forward validation configuration for BTC Alpha Engine
+# Defines parameters for rolling window validation with purging/embargo
+
+# Purging period - hours to exclude between train and test to prevent leakage
+purge_period: 24  # hours
+
+# Embargo period - additional hours to exclude after test period
+embargo_period: 12  # hours
+
+# Window sizes
+train_window: 720  # hours (30 days)
+test_window: 168  # hours (7 days)
+step_size: 24  # hours (1 day) - how much to advance each fold
+
+# Sample limits
+min_train_samples: 500
+max_train_samples: 5000
+
+# Number of folds for cross-validation
+n_folds: 5
+
+# Scoring metric for model selection
+scoring: "sharpe"  # Options: sharpe, sortino, calmar, accuracy, f1
+
+# Cost assumptions for realistic backtesting
+trading_costs:
+  commission_rate: 0.0005  # 5 bps per trade
+  slippage_model: "volatility_based"  # Options: fixed, volatility_based, none
+  slippage_bps: 2.0  # 2 bps slippage if fixed
+
+# Early stopping
+early_stopping:
+  enabled: true
+  patience: 3  # Stop if no improvement for 3 folds
+  min_improvement: 0.01  # 1% improvement threshold
+
+# Report generation
+reports:
+  generate_fold_reports: true
+  save_predictions: true
+  save_feature_importance: true

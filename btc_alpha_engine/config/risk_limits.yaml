@@ -1,0 +1,40 @@
+# Risk limits configuration for BTC Alpha Engine
+# Defines hard risk rules and position sizing parameters
+
+# Daily Loss Limit (Rule 1)
+# Account equity cannot drop more than this percentage from day's opening equity
+daily_loss_limit: 0.05  # 5%
+
+# EOD Trailing Loss Limit (Rule 2)
+# End-of-day equity cannot drop more than this percentage from EOD high water mark
+eod_trailing_loss_limit: 0.05  # 5%
+
+# Position sizing limits
+max_position_size: 0.10  # 10% of equity per position
+max_leverage: 5.0  # Maximum allowed leverage
+min_equity_headroom: 0.02  # 2% minimum equity headroom for new trades
+
+# Volatility-based sizing
+volatility_lookback: 24  # hours for volatility calculation
+target_volatility: 0.15  # 15% annualized target volatility
+position_sizing_method: "volatility_adjusted"  # Options: fixed, volatility_adjusted, kelly
+
+# Drawdown protection
+drawdown_protection:
+  enabled: true
+  max_drawdown_pct: 0.10  # 10% max drawdown before reducing size
+  reduction_factor: 0.5  # Reduce size by 50% when in drawdown
+
+# Kill switch settings
+kill_switch:
+  enabled: true
+  consecutive_losses: 5  # Kill after 5 consecutive losing trades
+  daily_loss_streak: 3  # Kill after 3 days of losses
+  volatility_spike: 3.0  # Kill if volatility spikes 3x normal
+
+# Breach handling
+breach_handling:
+  flatten_on_breach: true  # Close all positions on breach
+  disable_trading: true  # Disable new trades after breach
+  require_manual_reset: false  # Require operator intervention to reset
+  notification_channels: ["log", "email"]  # Where to send breach notifications
