@@ -1,0 +1,33 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+
+# Timing
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+
+# Execution
+order_type: "market"  # market, limit
+slippage_model: "fixed"  # fixed, variable
+slippage_bps: 5  # 5 basis points
+
+# Position management
+enable_stops: true
+stop_loss_pct: 0.02  # 2%
+take_profit_pct: 0.04  # 4%
+trailing_stop: false
+
+# Signal consensus
+min_consensus_pct: 0.6  # 60% of models must agree
+min_confidence: 0.55  # Minimum probability threshold
+
+# Emergency controls
+kill_switch_enabled: true
+max_open_orders: 10
+max_daily_trades: 50
+
+# Shadow trading (test live integration without real orders)
+shadow_mode: false
+shadow_log_only: true

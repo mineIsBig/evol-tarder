@@ -1,0 +1,29 @@
+purge_period: 24  # hours
+embargo_period: 12  # hours
+train_window: 720  # hours (30 days)
+test_window: 168  # hours (7 days)
+step_size: 24  # hours
+min_train_samples: 500
+max_train_samples: 5000
+n_folds: 5
+scoring: "sharpe"
+
+# Purge/embargo configuration
+purge_overlap: true  # Remove overlapping periods between train and test
+embargo_future: true  # Remove embargo period after test set
+
+# Model refresh
+online_retraining: true
+retrain_frequency: 168  # hours (weekly)
+min_performance_degradation: 0.1  # Retrain if performance drops 10%
+
+# Evolutionary search
+enable_evolutionary_search: true
+max_iterations: 50
+population_size: 20
+mutation_rate: 0.1
+crossover_rate: 0.8
+
+# Feature selection
+max_features: 50
+min_feature_importance: 0.01

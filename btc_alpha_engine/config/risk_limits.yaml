@@ -1,0 +1,24 @@
+daily_loss_limit: 0.05  # 5%
+eod_trailing_loss_limit: 0.05  # 5%
+max_position_size: 0.10  # 10% of equity
+max_leverage: 5.0
+min_equity_headroom: 0.02  # 2%
+volatility_lookback: 24  # hours
+position_sizing_method: "volatility_adjusted"
+
+# Risk checks
+intraday_check_interval: 300  # seconds (5 minutes)
+eod_check_time: "23:59:00"  # UTC
+
+# Breach handling
+flatten_on_breach: true
+disable_trading_on_breach: true
+require_operator_reset: true
+
+# Volatility sizing
+volatility_target: 0.15  # 15% annualized
+max_position_volatility_adjusted: 0.15  # 15% of equity
+
+# Drawdown protection
+max_drawdown_from_peak: 0.10  # 10%
+cooldown_period_after_breach: 86400  # 24 hours in seconds
