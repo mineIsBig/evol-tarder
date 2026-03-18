@@ -1,0 +1,10 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+max_orders_per_hour: 10
+emergency_flatten_on_error: true
+log_all_signals: true
