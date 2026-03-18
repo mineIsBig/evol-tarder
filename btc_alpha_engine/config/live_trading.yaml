@@ -1,0 +1,22 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+signal_aggregation: "weighted_average"  # weighted_average, majority_vote
+min_consensus_threshold: 0.6  # minimum agreement for trade
+position_sizing:
+  method: "volatility_adjusted"
+  target_volatility: 0.15  # 15% annualized
+  max_position_pct: 0.1  # 10% max position
+  min_position_pct: 0.01  # 1% min position
+order_execution:
+  order_type: "market"  # market, limit
+  time_in_force: "GTC"  # Good Till Canceled
+  post_only: false
+emergency:
+  kill_switch_enabled: true
+  max_slippage_bps: 50  # 50 bps max slippage
+  max_order_age_seconds: 300  # 5 minutes
