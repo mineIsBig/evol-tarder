@@ -1,0 +1,10 @@
+btc:
+  symbol: "BTC"
+  base_currency: "USD"
+  exchange: "hyperliquid"
+  tick_size: 0.1
+  lot_size: 0.001
+  min_order_size: 0.001
+  max_leverage: 10.0
+  price_precision: 2
+  quantity_precision: 3
