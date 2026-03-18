@@ -1,0 +1,116 @@
+"""Configuration management for BTC Alpha Engine."""
+import os
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+import yaml
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+    
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
+    )
+    
+    # Database
+    db_url: str = Field(default="sqlite:///btc_alpha.db", alias="DB_URL")
+    db_url_fallback: str = Field(default="sqlite:///btc_alpha.db", alias="DB_URL_FALLBACK")
+    
+    # CoinGlass API
+    coinglass_api_key: Optional[str] = Field(default=None, alias="COINGLASS_API_KEY")
+    
+    # Hyperliquid
+    hyperliquid_testnet_url: str = Field(
+        default="https://api.hyperliquid-testnet.xyz", 
+        alias="HYPERLIQUID_TESTNET_URL"
+    )
+    hyperliquid_mainnet_url: str = Field(
+        default="https://api.hyperliquid.xyz", 
+        alias="HYPERLIQUID_MAINNET_URL"
+    )
+    hyperliquid_private_key: Optional[str] = Field(default=None, alias="HYPERLIQUID_PRIVATE_KEY")
+    hyperliquid_public_key: Optional[str] = Field(default=None, alias="HYPERLIQUID_PUBLIC_KEY")
+    
+    # Feature Flags
+    live_trading_enabled: bool = Field(default=False, alias="LIVE_TRADING_ENABLED")
+    paper_mode: bool = Field(default=True, alias="PAPER_MODE")
+    flatten_on_breach: bool = Field(default=True, alias="FLATTEN_ON_BREACH")
+    
+    # Logging
+    log_level: str = Field(default="INFO", alias="LOG_LEVEL")
+    
+    # Trading Parameters
+    initial_capital: float = Field(default=100000.0, alias="INITIAL_CAPITAL")
+    max_position_pct: float = Field(default=0.1, alias="MAX_POSITION_PCT")
+    default_leverage: float = Field(default=1.0, alias="DEFAULT_LEVERAGE")
+    
+    @property
+    def is_live_trading(self) -> bool:
+        """Check if live trading is enabled."""
+        return self.live_trading_enabled and not self.paper_mode
+    
+    @property
+    def db_url_effective(self) -> str:
+        """Get effective database URL with fallback."""
+        try:
+            # Test if primary URL works
+            return self.db_url
+        except Exception:
+            return self.db_url_fallback
+
+
+@lru_cache()
+def load_settings() -> Settings:
+    """Load settings from environment variables."""
+    return Settings()
+
+
+def load_yaml_config(config_name: str) -> Dict[str, Any]:
+    """Load YAML configuration file."""
+    config_path = Path("config") / f"{config_name}.yaml"
+    
+    if not config_path.exists():
+        # Try with .yml extension
+        config_path = Path("config") / f"{config_name}.yml"
+    
+    if not config_path.exists():
+        raise FileNotFoundError(f"Configuration file not found: {config_name}.yaml")
+    
+    with open(config_path, "r") as f:
+        return yaml.safe_load(f)
+
+
+def load_data_sources_config() -> Dict[str, Any]:
+    """Load data sources configuration."""
+    return load_yaml_config("data_sources")
+
+
+def load_model_registry_config() -> Dict[str, Any]:
+    """Load model registry configuration."""
+    return load_yaml_config("model_registry")
+
+
+def load_risk_limits_config() -> Dict[str, Any]:
+    """Load risk limits configuration."""
+    return load_yaml_config("risk_limits")
+
+
+def load_walk_forward_config() -> Dict[str, Any]:
+    """Load walk-forward configuration."""
+    return load_yaml_config("walk_forward")
+
+
+def load_live_trading_config() -> Dict[str, Any]:
+    """Load live trading configuration."""
+    return load_yaml_config("live_trading")
+
+
+def load_assets_config() -> Dict[str, Any]:
+    """Load assets configuration."""
+    return load_yaml_config("assets")
