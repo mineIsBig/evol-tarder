@@ -1,0 +1,52 @@
+# Risk Limits Configuration
+# Hard risk rules for backtesting and live trading
+
+# Daily Loss Limit (Rule 1)
+# Account equity cannot drop more than 5% from day's opening equity
+daily_loss_limit:
+  enabled: true
+  limit_pct: 0.05  # 5%
+  
+# EOD Trailing Loss Limit (Rule 2)
+# End-of-day equity cannot drop more than 5% from EOD high water mark
+eod_trailing_loss_limit:
+  enabled: true
+  limit_pct: 0.05  # 5%
+  
+# Position sizing limits
+position_limits:
+  max_position_size_pct: 0.10  # 10% of equity per position
+  max_leverage: 5.0
+  min_equity_headroom: 0.02  # 2% minimum equity buffer
+  
+# Volatility-based sizing
+volatility_sizing:
+  method: "volatility_adjusted"  # or "fixed", "kelly"
+  lookback_hours: 24
+  target_volatility: 0.15  # 15% annualized
+  max_position_multiplier: 2.0
+  
+# Drawdown protection
+drawdown_protection:
+  max_drawdown_pct: 20.0  # Hard stop at 20% drawdown
+  reduce_exposure_at: 10.0  # Reduce size at 10% drawdown
+  
+# Exposure limits
+exposure:
+  max_gross_exposure: 1.0  # 100% of equity
+  max_net_exposure: 0.5   # 50% net long/short
+  max_concentration: 0.3  # 30% in single asset
+
+# Kill switch behavior
+kill_switch:
+  flatten_on_breach: true
+  disable_trading: true
+  notify_operators: true
+  persist_state: true
+  auto_reset_utc: "00:00"  # Reset at midnight UTC
+  
+# Breach handling
+breach_handling:
+  log_level: "CRITICAL"
+  require_manual_reset: false
+  cooldown_hours: 24

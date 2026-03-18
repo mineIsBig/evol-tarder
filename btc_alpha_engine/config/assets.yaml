@@ -1,0 +1,39 @@
+# Asset Configuration for BTC Alpha Engine
+# Defines trading instruments and their parameters
+
+instruments:
+  BTC:
+    symbol: "BTC"
+    base_currency: "USD"
+    exchange: "Hyperliquid"
+    tick_size: 0.1
+    lot_size: 0.001
+    min_order_size: 0.001
+    max_leverage: 10.0
+    margin_mode: "cross"
+    contract_type: "perpetual"
+    
+# Trading hours (UTC)
+trading_hours:
+  start: "00:00"
+  end: "23:59"
+  timezone: "UTC"
+  
+# Market data parameters
+data:
+  primary_timeframe: "1h"
+  supported_timeframes:
+    - "1h"
+    - "4h"
+    - "1d"
+  
+# Fee structure (basis points)
+fees:
+  maker: 2.0
+  taker: 5.0
+  
+# Slippage model parameters
+slippage:
+  base_bps: 1.0
+  volatility_factor: 0.5
+  volume_factor: 0.3

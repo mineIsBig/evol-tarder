@@ -1,0 +1,71 @@
+# Data Sources Configuration
+# API endpoints, rate limits, and connection parameters
+
+coinglass:
+  base_url: "https://open-api.coinglass.com/public"
+  api_version: "v1"
+  rate_limit: 100  # requests per minute
+  timeout: 30  # seconds
+  retry_attempts: 3
+  retry_backoff: 1.0  # seconds, exponential backoff
+  
+  # Endpoints (verified from CoinGlass documentation)
+  endpoints:
+    funding_ohlc: "/futures/fundingRateOhlc"
+    oi_ohlc: "/futures/openInterestOhlc"
+    liquidation_history: "/futures/liquidationHistory"
+    long_short_ratio: "/futures/longShortRatio"
+    taker_buy_sell: "/futures/takerBuySellVolume"
+    
+  # Data normalization
+  symbol_mapping:
+    BTC: "BTC"
+    
+  # Historical data limits
+  max_history_days: 365
+  default_limit: 1000
+
+hyperliquid:
+  testnet_url: "https://api.hyperliquid-testnet.xyz"
+  mainnet_url: "https://api.hyperliquid.xyz"
+  ws_testnet_url: "wss://api.hyperliquid-testnet.xyz/ws"
+  ws_mainnet_url: "wss://api.hyperliquid.xyz/ws"
+  
+  timeout: 10  # seconds
+  retry_attempts: 3
+  retry_backoff: 0.5  # seconds
+  
+  # Rate limits (from Hyperliquid docs)
+  rate_limit:
+    requests_per_minute: 1200
+    orders_per_second: 10
+    
+  # Endpoints
+  endpoints:
+    info: "/info"
+    exchange: "/exchange"
+    
+  # Symbol format
+  symbol_format: "{coin}-PERP"
+  
+  # Supported intervals
+  intervals:
+    - "1m"
+    - "5m"
+    - "15m"
+    - "1h"
+    - "4h"
+    - "1d"
+
+# Data validation settings
+validation:
+  max_price_gap_pct: 50.0  # Max allowed price gap between bars
+  min_volume: 0.0  # Minimum volume threshold
+  max_funding_rate: 0.01  # Max absolute funding rate (1%)
+  
+# Data resampling
+resampling:
+  target_timezone: "UTC"
+  align_to_hour: true
+  fill_method: "ffill"  # forward fill for gaps
+  max_gap_hours: 4  # Max gap to fill

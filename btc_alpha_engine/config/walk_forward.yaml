@@ -1,0 +1,49 @@
+# Walk-Forward Validation Configuration
+# Prevents data leakage with purging and embargo periods
+
+# Time windows (in hours)
+time_windows:
+  train_window: 720      # 30 days of training data
+  test_window: 168       # 7 days of testing
+  step_size: 24          # Move forward 1 day at a time
+  purge_period: 24       # 24-hour gap between train and test (prevents leakage)
+  embargo_period: 12     # 12-hour embargo after test (prevents overlap)
+
+# Sample size constraints
+sample_constraints:
+  min_train_samples: 500
+  max_train_samples: 5000
+  min_test_samples: 100
+
+# Number of folds
+folds:
+  n_folds: 5
+  min_folds: 3
+
+# Scoring method
+scoring:
+  primary_metric: "sharpe_ratio"
+  secondary_metrics:
+    - "sortino_ratio"
+    - "calmar_ratio"
+    - "max_drawdown"
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+
+# Cross-validation settings
+cross_validation:
+  method: "purged_k_fold"
+  n_splits: 5
+  
+# Cost assumptions for realistic backtesting
+costs:
+  transaction_cost_bps: 5.0  # 5 basis points per trade
+  slippage_bps: 1.0          # 1 basis point slippage
+  
+# Model refresh
+refresh:
+  auto_retrain: true
+  retrain_frequency: "weekly"  # or "daily", "monthly"
+  min_performance_degradation: 0.1  # Retrain if performance drops 10%

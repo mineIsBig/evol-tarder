@@ -1,0 +1,61 @@
+# Live Trading Configuration
+# SAFETY: Live trading is DISABLED by default
+
+# Feature Flags - CRITICAL SAFETY SETTINGS
+feature_flags:
+  live_trading_enabled: false  # MUST BE false for paper trading
+  paper_mode: true             # Paper trading by default
+  flatten_on_breach: true      # Close positions on risk breach
+  shadow_mode: false           # Track signals without executing
+
+# Trading schedule
+schedule:
+  inference_interval: 3600      # Run inference every hour (seconds)
+  risk_check_interval: 300      # Check risk every 5 minutes (seconds)
+  utc_reset_hour: 0             # Reset at midnight UTC
+  model_refresh_interval: 86400 # Refresh models daily (seconds)
+  
+# Market hours
+market_hours:
+  enabled: false                # Crypto trades 24/7
+  start_time: "00:00"
+  end_time: "23:59"
+  timezone: "UTC"
+
+# Order execution
+execution:
+  order_type: "market"          # or "limit"
+  time_in_force: "GTC"          # Good Till Canceled
+  max_order_retries: 3
+  order_timeout_seconds: 30
+  
+# Position management
+position_management:
+  rebalance_threshold: 0.05     # Rebalance if drift > 5%
+  min_hold_time_hours: 1          # Minimum time between trades
+  
+# Signal aggregation
+signal_aggregation:
+  method: "consensus"           # or "weighted", "majority"
+  min_consensus_pct: 0.6        # 60% agreement required
+  
+# Health checks
+health_checks:
+  enabled: true
+  check_interval: 60            # seconds
+  max_data_delay_minutes: 10
+  max_api_latency_ms: 5000
+
+# Telemetry
+telemetry:
+  enabled: true
+  metrics_interval: 60          # seconds
+  log_predictions: true
+  log_trades: true
+  
+# Emergency procedures
+emergency:
+  cancel_all_on_shutdown: true
+  flatten_on_disconnect: false
+  max_consecutive_errors: 5
+  error_cooldown_seconds: 300
