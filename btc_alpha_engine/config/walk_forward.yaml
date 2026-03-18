@@ -1,0 +1,27 @@
+purge_period: 24  # hours
+embargo_period: 12  # hours
+train_window: 720  # hours (30 days)
+test_window: 168  # hours (7 days)
+step_size: 24  # hours
+min_train_samples: 500
+max_train_samples: 5000
+n_folds: 5
+scoring: "sharpe"
+
+validation:
+  method: "purged_walk_forward"
+  gap_between_train_test: true
+  embargo_after_test: true
+  min_observations_per_fold: 100
+
+model_selection:
+  min_sharpe_ratio: 0.5
+  max_drawdown_threshold: 0.15
+  min_win_rate: 0.52
+  calibration_required: true
+
+retraining:
+  enabled: true
+  retrain_frequency: 168  # hours (7 days)
+  min_new_samples: 100
+  warm_start: true

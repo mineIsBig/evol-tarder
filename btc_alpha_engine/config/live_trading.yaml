@@ -1,0 +1,37 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+
+inference:
+  interval: 3600  # seconds (1 hour)
+  lookahead_hours: [1, 4, 8, 12, 24]
+  min_confidence_threshold: 0.6
+  consensus_threshold: 0.5
+
+risk_check:
+  interval: 300  # seconds (5 minutes)
+  account_sync_interval: 60  # seconds
+
+scheduler:
+  utc_reset_hour: 0
+  model_refresh_interval: 86400  # seconds (24 hours)
+  data_refresh_interval: 3600  # seconds (1 hour)
+  health_check_interval: 60  # seconds
+
+execution:
+  order_type: "market"  # market, limit
+  slippage_model: "fixed"
+  slippage_bps: 5  # basis points
+  max_order_retries: 3
+  order_timeout: 30  # seconds
+
+paper_trading:
+  initial_capital: 100000.0
+  commission_rate: 0.0005  # 5 bps
+  simulate_slippage: true
+  fill_probability: 1.0
+
+shadow_mode:
+  enabled: false
+  compare_with_live: false
+  log_differences: true
