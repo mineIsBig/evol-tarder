@@ -1,0 +1,25 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+
+# Trading settings
+default_position_size: 0.05  # 5% of equity
+min_signal_confidence: 0.6
+consensus_threshold: 0.5
+
+# Health check settings
+health_check_interval: 60  # seconds
+max_heartbeat_age: 300  # seconds
+
+# Telemetry settings
+telemetry_enabled: true
+telemetry_interval: 300  # seconds
+
+# Emergency settings
+emergency_flatten_on_error: true
+max_consecutive_errors: 5
+error_cooldown_seconds: 300
