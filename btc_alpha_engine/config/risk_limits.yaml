@@ -1,0 +1,21 @@
+daily_loss_limit: 0.05  # 5%
+eod_trailing_loss_limit: 0.05  # 5%
+max_position_size: 0.1  # 10% of equity
+max_leverage: 5.0
+min_equity_headroom: 0.02  # 2%
+volatility_lookback: 24  # hours
+position_sizing_method: "volatility_adjusted"
+
+# Risk rule settings
+flatten_on_breach: true
+disable_trading_on_breach: true
+require_operator_intervention: false
+
+# Position limits
+max_open_positions: 1
+max_orders_per_hour: 10
+
+# Volatility scaling
+target_volatility: 0.15  # 15% annualized
+volatility_cap: 2.0  # Max 2x normal size
+volatility_floor: 0.5  # Min 0.5x normal size

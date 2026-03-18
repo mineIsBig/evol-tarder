@@ -1,0 +1,23 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+
+# Timing parameters
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+
+# Execution parameters
+order_timeout: 30  # seconds
+max_slippage_bps: 50  # 50 basis points
+use_limit_orders: false
+
+# Signal thresholds
+min_confidence: 0.55
+consensus_threshold: 0.6
+
+# Logging and telemetry
+log_trades: true
+log_signals: true
+metrics_interval: 3600  # seconds
