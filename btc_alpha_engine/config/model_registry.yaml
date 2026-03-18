@@ -1,0 +1,170 @@
+model_configs:
+  logistic_regression:
+    name: "logistic_regression"
+    type: "sklearn"
+    class: "LogisticRegression"
+    description: "Logistic regression with elastic net regularization"
+    params:
+      penalty: "elasticnet"
+      solver: "saga"
+      l1_ratio: 0.5
+      C: 1.0
+      max_iter: 1000
+      random_state: 42
+      class_weight: "balanced"
+    hyperparameter_search:
+      C: [0.1, 1.0, 10.0]
+      l1_ratio: [0.0, 0.25, 0.5, 0.75, 1.0]
+    calibration:
+      method: "isotonic"  # or "sigmoid" for Platt scaling
+      enabled: true
+    
+  elastic_net:
+    name: "elastic_net"
+    type: "sklearn"
+    class: "SGDClassifier"
+    description: "Elastic net classifier with SGD optimization"
+    params:
+      loss: "log_loss"
+      penalty: "elasticnet"
+      alpha: 0.0001
+      l1_ratio: 0.15
+      max_iter: 1000
+      random_state: 42
+      class_weight: "balanced"
+    hyperparameter_search:
+      alpha: [0.0001, 0.001, 0.01]
+      l1_ratio: [0.0, 0.15, 0.5, 1.0]
+    calibration:
+      enabled: false
+
+  random_forest:
+    name: "random_forest"
+    type: "sklearn"
+    class: "RandomForestClassifier"
+    description: "Random forest classifier with bagging"
+    params:
+      n_estimators: 100
+      max_depth: 10
+      min_samples_split: 10
+      min_samples_leaf: 5
+      max_features: "sqrt"
+      random_state: 42
+      class_weight: "balanced"
+    hyperparameter_search:
+      n_estimators: [50, 100, 200]
+      max_depth: [5, 10, 15, 20]
+      min_samples_split: [5, 10, 20]
+    calibration:
+      enabled: true
+      method: "isotonic"
+
+  lightgbm:
+    name: "lightgbm"
+    type: "lightgbm"
+    class: "LGBMClassifier"
+    description: "LightGBM gradient boosting classifier"
+    params:
+      objective: "binary"
+      metric: "binary_logloss"
+      boosting_type: "gbdt"
+      num_leaves: 31
+      learning_rate: 0.05
+      feature_fraction: 0.9
+      bagging_fraction: 0.8
+      bagging_freq: 5
+      max_depth: -1
+      min_child_samples: 20
+      reg_alpha: 0.0
+      reg_lambda: 0.0
+      random_state: 42
+      n_estimators: 100
+      class_weight: "balanced"
+      verbose: -1
+    hyperparameter_search:
+      num_leaves: [15, 31, 63]
+      learning_rate: [0.01, 0.05, 0.1]
+      n_estimators: [50, 100, 200]
+      reg_alpha: [0.0, 0.1, 1.0]
+      reg_lambda: [0.0, 0.1, 1.0]
+    calibration:
+      enabled: true
+      method: "isotonic"
+
+  xgboost:
+    name: "xgboost"
+    type: "xgboost"
+    class: "XGBClassifier"
+    description: "XGBoost gradient boosting classifier"
+    params:
+      objective: "binary:logistic"
+      eval_metric: "logloss"
+      max_depth: 6
+      learning_rate: 0.1
+      n_estimators: 100
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+      use_label_encoder: false
+      verbosity: 0
+    hyperparameter_search:
+      max_depth: [3, 6, 9]
+      learning_rate: [0.01, 0.1, 0.3]
+      n_estimators: [50, 100, 200]
+    calibration:
+      enabled: true
+      method: "isotonic"
+    # Note: XGBoost is optional; LightGBM is preferred for performance
+
+  regime_gate:
+    name: "regime_gate"
+    type: "sklearn"
+    class: "GaussianNB"
+    description: "Naive Bayes regime classifier for gating predictions"
+    params:
+      var_smoothing: 1e-9
+    hyperparameter_search:
+      var_smoothing: [1e-11, 1e-9, 1e-7]
+    calibration:
+      enabled: false
+
+  # PyTorch sequence model (optional, requires torch extra)
+  sequence_transformer:
+    name: "sequence_transformer"
+    type: "pytorch"
+    class: "TransformerClassifier"
+    description: "Small transformer for time-series classification"
+    params:
+      d_model: 64
+      nhead: 4
+      num_layers: 2
+      dim_feedforward: 256
+      dropout: 0.1
+      max_seq_len: 48
+      learning_rate: 0.001
+      batch_size: 32
+      epochs: 50
+      early_stopping_patience: 10
+    enabled: false  # Requires torch extra and manual enable
+
+training:
+  horizons:
+    - 1   # 1 hour
+    - 4   # 4 hours
+    - 8   # 8 hours
+    - 12  # 12 hours
+    - 24  # 24 hours
+  target_type: "ternary"  # -1, 0, 1 for short, neutral, long
+  threshold: 0.005  # 0.5% for labeling
+  min_samples: 500
+  class_balance_method: "smote"  # or "undersample", "none"
+  feature_selection:
+    method: "mutual_info"  # or "f_classif", "chi2", "none"
+    k: 50  # top k features to select
+  
+model_promotion:
+  min_oos_sharpe: 0.5
+  max_breach_rate: 0.05  # 5% of folds can have breaches
+  min_profit_factor: 1.2
+  max_drawdown_pct: 0.15
+  required_fold_count: 3  # minimum successful folds

@@ -1,0 +1,55 @@
+coinglass:
+  name: "CoinGlass"
+  base_url: "https://open-api.coinglass.com/public/v2"
+  rate_limit: 100  # requests per minute
+  timeout: 30  # seconds
+  retry_attempts: 3
+  retry_backoff: 1.0  # seconds
+  retry_backoff_multiplier: 2.0
+  endpoints:
+    funding_ohlc: "/indicator/funding_rate_ohlc"
+    oi_ohlc: "/indicator/open_interest_ohlc"
+    liquidation_history: "/indicator/liquidation_history"
+    long_short_ratio: "/indicator/long_short_ratio"
+    taker_buy_sell: "/indicator/taker_buy_sell_ratio"
+    top_trader_long_short_ratio: "/indicator/top_trader_long_short_ratio"
+  supported_intervals:
+    - "1h"
+    - "4h"
+    - "8h"
+    - "1d"
+  default_interval: "1h"
+  max_lookback_days: 365
+
+hyperliquid:
+  name: "Hyperliquid"
+  testnet_url: "https://api.hyperliquid-testnet.xyz"
+  mainnet_url: "https://api.hyperliquid.xyz"
+  ws_testnet_url: "wss://api.hyperliquid-testnet.xyz/ws"
+  ws_mainnet_url: "wss://api.hyperliquid.xyz/ws"
+  timeout: 10  # seconds
+  retry_attempts: 3
+  retry_backoff: 0.5  # seconds
+  retry_backoff_multiplier: 2.0
+  rate_limit: 1200  # requests per minute (20/second)
+  endpoints:
+    info: "/info"
+    exchange: "/exchange"
+  features:
+    candles: true
+    order_book: true
+    trades: true
+    positions: true
+    account: true
+    orders: true
+  supported_intervals:
+    - "1m"
+    - "5m"
+    - "15m"
+    - "1h"
+    - "4h"
+    - "1d"
+  default_interval: "1h"
+
+# TODO: Implement these endpoints based on official CoinGlass documentation
+# Reference: https://coinglass.github.io/API-Reference/#general-info

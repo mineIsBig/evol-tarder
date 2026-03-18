@@ -1,0 +1,65 @@
+walk_forward:
+  purge_period_hours: 24  # Hours to purge after training end
+  embargo_period_hours: 12  # Hours to embargo before test start
+  
+  train_window_hours: 720  # 30 days of hourly data
+  test_window_hours: 168   # 7 days of hourly data
+  step_size_hours: 24      # Move forward 1 day at a time
+  
+  min_train_samples: 500
+  max_train_samples: 5000
+  
+  n_folds: 5
+  min_folds_required: 3
+  
+  # Scoring method for model selection
+  scoring: "sharpe_ratio"  # or "sortino", "calmar", "profit_factor"
+  
+  # Purging/embargo logic:
+  # Train: [train_start, train_end]
+  # Purge: [train_end, train_end + purge_period]
+  # Embargo: [test_start - embargo_period, test_start]
+  # Test: [test_start, test_end]
+  # Gap between train and test = purge_period + embargo_period
+
+  # Visual representation:
+  # [==========TRAIN==========][PURGE][EMBARGO][==========TEST==========]
+  #                           ^train_end          ^test_start
+  #                                                ^test_end
+  # Next fold starts at test_start + step_size
+
+evolutionary_search:
+  enabled: true
+  population_size: 20
+  generations: 10
+  crossover_rate: 0.7
+  mutation_rate: 0.2
+  elitism_pct: 0.1
+  
+  # Constrained search space
+  max_features_per_model: 30
+  min_features_per_model: 5
+  feature_subset_size: [0.3, 0.5, 0.7, 1.0]  # Fraction of total features
+  
+  # Early stopping
+  early_stopping_generations: 3
+  min_improvement_pct: 1.0
+  
+  # Parallel execution
+  n_jobs: -1  # Use all cores
+  
+hyperparameter_constraints:
+  # Prevent overfitting by constraining model complexity
+  max_depth_range: [3, 15]
+  min_samples_leaf_range: [10, 100]
+  max_features_range: [0.3, 1.0]
+  
+  # Regularization strength
+  reg_alpha_range: [0.0, 10.0]
+  reg_lambda_range: [0.0, 10.0]
+
+cross_validation:
+  method: "purged_kfold"
+  n_splits: 5
+  purge_pct: 0.1  # 10% purge between folds
+  embargo_pct: 0.05  # 5% embargo

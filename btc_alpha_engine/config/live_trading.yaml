@@ -1,0 +1,72 @@
+trading_mode:
+  # ⚠️ SAFETY FIRST: All live trading flags default to FALSE
+  live_trading_enabled: false
+  paper_mode: true
+  shadow_mode: false
+  
+  # Live trading can only be enabled if:
+  # 1. API keys are configured
+  # 2. Paper mode has been tested
+  # 3. Operator explicitly sets live_trading_enabled=true
+  
+  require_manual_confirmation: true  # Require operator confirmation for live orders
+
+inference:
+  interval_seconds: 3600  # 1 hour between inference runs
+  lookahead_minutes: 5    # Wait 5 minutes after hour for data availability
+  
+  # Multiple horizons are scored separately then combined
+  horizons: [1, 4, 8, 12, 24]
+  
+  # Consensus requirements
+  min_model_agreement: 0.6  # 60% of models must agree
+  min_confidence: 0.55      # Minimum probability to trade
+  
+risk_monitoring:
+  check_interval_seconds: 300  # 5 minutes between risk checks
+  intraday_equity_check: true
+  
+  # EOD processing at 00:00 UTC
+  utc_reset_hour: 0
+  utc_reset_minute: 0
+  
+  # What to do on breach
+  flatten_positions_on_breach: true
+  log_breach_details: true
+  notify_operator: true
+
+model_refresh:
+  enabled: true
+  interval_seconds: 86400  # 24 hours
+  
+  # Retrain if performance degrades
+  performance_threshold: 0.8  # Retrain if Sharpe drops below 80% of training
+  
+  # Online learning (incremental updates)
+  online_learning: false  # Disable for v1
+
+logging:
+  level: "INFO"
+  format: "json"  # or "text"
+  
+  # What to log
+  log_predictions: true
+  log_trades: true
+  log_risk_checks: true
+  log_feature_drift: true
+
+health_checks:
+  enabled: true
+  interval_seconds: 60
+  
+  # Check these data sources
+  check_coinglass: true
+  check_hyperliquid: true
+  
+  # Alert if data stale for more than
+  max_data_staleness_minutes: 65  # Slightly more than 1 hour
+
+emergency:
+  kill_switch_file: "./kill_switch.txt"  # Touch this file to halt trading
+  auto_flatten_on_error: true
+  max_consecutive_errors: 5

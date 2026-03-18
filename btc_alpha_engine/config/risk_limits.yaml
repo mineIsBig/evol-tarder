@@ -1,0 +1,53 @@
+risk_rules:
+  daily_loss_limit:
+    enabled: true
+    limit_pct: 0.05  # 5% from opening equity
+    flatten_on_breach: true
+    disable_trading_duration_hours: 24  # Disable until next UTC day
+    
+  eod_trailing_loss_limit:
+    enabled: true
+    limit_pct: 0.05  # 5% from EOD high water mark
+    flatten_on_breach: true
+    disable_trading_duration_hours: 24
+    # Note: EOD HWM updates ONLY at end-of-day (00:00 UTC), not intraday
+
+position_limits:
+  max_position_size_pct: 0.10  # 10% of equity per position
+  max_leverage: 5.0
+  max_total_exposure_pct: 0.50  # 50% of equity total
+  max_correlated_exposure_pct: 0.30  # For correlated positions
+
+sizing:
+  method: "volatility_adjusted"  # or "fixed", "kelly", "optimal_f"
+  volatility_lookback_hours: 24
+  target_volatility_pct: 0.15  # 15% annualized target vol
+  min_position_size_pct: 0.01  # 1% minimum
+  max_position_size_pct: 0.10  # 10% maximum
+  drawdown_headroom_factor: 0.5  # Reduce size when near risk limits
+  
+  # Volatility scaling formula:
+  # position_size = base_size * (target_vol / realized_vol) * headroom_factor
+  # where headroom_factor decreases as we approach risk limits
+
+circuit_breakers:
+  price_gap_threshold_pct: 0.05  # 5% gap triggers halt
+  volume_spike_threshold: 5.0  # 5x average volume
+  consecutive_losses_limit: 5  # Stop after 5 consecutive losing trades
+  
+stops:
+  use_trailing_stop: true
+  trailing_stop_pct: 0.03  # 3% trailing stop
+  hard_stop_pct: 0.05  # 5% hard stop from entry
+  time_stop_hours: 48  # Close after 48 hours if no profit
+  
+slippage:
+  model: "fixed"  # or "linear", "quadratic"
+  base_slippage_bps: 5  # 5 basis points
+  volume_adjusted: true
+  max_slippage_bps: 50  # Cap at 50 bps
+  
+costs:
+  commission_bps: 5  # 5 basis points per trade
+  funding_cost_annual_pct: 0.10  # 10% annual funding cost
+  borrow_cost_annual_pct: 0.15  # 15% annual for shorting
