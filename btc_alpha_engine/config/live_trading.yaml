@@ -1,0 +1,50 @@
+# Live Trading Configuration
+# SAFETY FIRST: All live trading is disabled by default
+
+# Feature flags - CRITICAL SAFETY SETTINGS
+live_trading_enabled: false  # MUST BE false for paper trading
+paper_mode: true  # Paper trading mode - no real orders
+flatten_on_breach: true  # Close positions on risk breach
+
+# Execution settings
+execution_mode: "paper"  # Options: paper, shadow, live
+
+# Timing intervals (seconds)
+inference_interval: 3600  # 1 hour - Model inference frequency
+risk_check_interval: 300  # 5 minutes - Risk monitoring frequency
+utc_reset_hour: 0  # UTC hour for daily reset
+model_refresh_interval: 86400  # 24 hours - Model retraining frequency
+
+# Order execution
+order_type: "limit"  # Options: market, limit
+limit_offset_bps: 5.0  # 5 bps offset for limit orders
+time_in_force: "GTC"  # Good Till Canceled
+max_order_attempts: 3  # Maximum retry attempts
+order_timeout: 30  # seconds
+
+# Position management
+enable_trailing_stops: false
+trailing_stop_distance: 0.02  # 2% trailing stop
+take_profit_enabled: false
+take_profit_ratio: 2.0  # Risk:Reward ratio
+
+# Signal filtering
+min_signal_confidence: 0.6  # Minimum confidence to trade
+min_model_agreement: 2  # Minimum models agreeing for consensus
+max_signals_per_hour: 1  # Rate limit on signals
+
+# Circuit breakers
+max_orders_per_hour: 10
+max_notional_per_hour: 100000  # USD
+consecutive_loss_limit: 3  # Stop after 3 consecutive losses
+
+# Monitoring and alerts
+health_check_interval: 60  # seconds
+telemetry_enabled: true
+alert_on_anomaly: true
+
+# Database persistence
+persist_signals: true
+persist_orders: true
+persist_fills: true
+persist_positions: true

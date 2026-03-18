@@ -1,0 +1,38 @@
+# Walk-Forward Validation Configuration
+
+# Purging and embargo periods (prevent data leakage)
+purge_period: 24  # hours - Gap between train and test
+embargo_period: 12  # hours - Gap after test before next train
+
+# Window sizes
+train_window: 720  # hours (30 days) - Training window size
+test_window: 168  # hours (7 days) - Testing window size
+step_size: 24  # hours - Step size between folds
+
+# Sample requirements
+min_train_samples: 500  # Minimum samples required for training
+max_train_samples: 5000  # Maximum samples to use (for efficiency)
+min_test_samples: 100  # Minimum samples required for testing
+
+# Number of folds
+n_folds: 5  # Number of walk-forward folds
+
+# Scoring metric
+scoring: "sharpe"  # Options: sharpe, sortino, accuracy, f1, roc_auc
+
+# Cost assumptions for realistic backtesting
+commission_rate: 0.0005  # 5 bps per trade
+slippage_model: "fixed"  # Options: fixed, volume_based, volatility_based
+slippage_bps: 2.0  # 2 bps slippage assumption
+
+# Feature selection during walk-forward
+feature_selection:
+  method: "recursive_elimination"  # Options: none, recursive_elimination, l1
+  min_features: 10
+  max_features: 50
+
+# Early stopping
+early_stopping:
+  enabled: true
+  patience: 3  # folds
+  min_improvement: 0.01  # 1% improvement threshold

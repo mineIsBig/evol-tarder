@@ -1,0 +1,40 @@
+coinglass:
+  base_url: "https://open-api.coinglass.com/public/v2"
+  rate_limit: 100  # requests per minute
+  timeout: 30  # seconds
+  retry_attempts: 3
+  retry_backoff: 1.0  # seconds
+  
+  endpoints:
+    funding_ohlc: "/futures/fundingRateOhlc"
+    oi_ohlc: "/futures/openInterestOhlc"
+    liquidation_history: "/futures/liquidationHistory"
+    long_short_ratio: "/futures/longShortRatio"
+    taker_buy_sell: "/futures/takerBuySellVol"
+  
+  # Rate limit headers
+  rate_limit_header: "X-RateLimit-Remaining"
+  rate_limit_reset_header: "X-RateLimit-Reset"
+
+hyperliquid:
+  testnet_url: "https://api.hyperliquid-testnet.xyz"
+  mainnet_url: "https://api.hyperliquid.xyz"
+  timeout: 10  # seconds
+  retry_attempts: 3
+  retry_backoff: 0.5  # seconds
+  
+  endpoints:
+    info: "/info"
+    exchange: "/exchange"
+    
+  # WebSocket endpoints
+  ws_testnet: "wss://api.hyperliquid-testnet.xyz/ws"
+  ws_mainnet: "wss://api.hyperliquid.xyz/ws"
+  
+  # Trading parameters
+  default_slippage: 0.001  # 0.1%
+  max_order_size_usd: 1000000  # $1M
+  
+  # Safety settings
+  require_confirmation: true
+  paper_mode_fallback: true
