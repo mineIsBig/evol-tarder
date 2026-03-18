@@ -1,0 +1,1 @@
+"""Label generation for BTC Alpha Engine."""
