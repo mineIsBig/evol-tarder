@@ -1,0 +1,12 @@
+purge_period: 24  # hours
+embargo_period: 12  # hours
+train_window: 720  # hours (30 days)
+test_window: 168  # hours (7 days)
+step_size: 24  # hours
+min_train_samples: 500
+max_train_samples: 5000
+n_folds: 5
+scoring: "sharpe"
+costs:
+  commission_rate: 0.0005  # 5 bps
+  slippage_bps: 1.0  # 1 bp
