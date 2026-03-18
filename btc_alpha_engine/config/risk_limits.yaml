@@ -1,0 +1,25 @@
+# Risk limits configuration
+
+daily_loss_limit: 0.05  # 5% max daily loss
+eod_trailing_loss_limit: 0.05  # 5% EOD trailing loss
+max_position_size: 0.10  # 10% of equity max position
+max_leverage: 5.0
+min_equity_headroom: 0.02  # 2% minimum headroom
+
+# Volatility configuration
+volatility_lookback: 24  # hours
+volatility_target: 0.15  # 15% annualized volatility target
+
+# Position sizing
+position_sizing_method: "volatility_adjusted"  # volatility_adjusted, kelly, fixed_fraction
+position_size_at_risk: 0.02  # 2% of equity at risk per trade
+
+# Stop loss configuration
+stop_loss_method: "atr_based"  # atr_based, fixed_pct, volatility_based
+atr_multiplier: 2.0  # for ATR-based stops
+fixed_stop_pct: 0.03  # 3% for fixed stops
+
+# Trading constraints
+trading_hours_only: false  # 24/7 for crypto
+max_orders_per_hour: 10
+max_position_changes_per_hour: 5

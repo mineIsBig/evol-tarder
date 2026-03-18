@@ -1,0 +1,32 @@
+# Live trading configuration - SAFETY FIRST
+
+# Feature flags - THESE ARE CRITICAL
+live_trading_enabled: false  # NEVER enable without thorough testing
+paper_mode: true  # Always true unless live trading is explicitly enabled
+flatten_on_breach: true  # Close all positions on risk breach
+
+# Execution intervals
+inference_interval: 3600  # seconds (1 hour) - main decision loop
+risk_check_interval: 300  # seconds (5 minutes) - risk monitoring
+account_snapshot_interval: 60  # seconds (1 minute) - account tracking
+
+# UTC reset hour (for daily risk calculations)
+utc_reset_hour: 0  # 00:00 UTC
+
+# Model refresh
+model_refresh_interval: 86400  # seconds (24 hours)
+auto_promote_models: false  # Manual promotion for safety
+
+# Paper trading configuration
+paper_initial_capital: 100000.0
+paper_slippage_model: "fixed"  # fixed, volatility_based
+paper_slippage_bps: 5  # 5 basis points
+
+# Live trading safety
+require_manual_confirm: true  # Require manual confirmation for live trades
+max_order_size_btc: 1.0  # Maximum 1 BTC per order
+max_position_size_btc: 5.0  # Maximum 5 BTC total position
+
+# Kill switch
+kill_switch_enabled: true
+kill_switch_threshold: 0.10  # 10% drawdown triggers kill switch

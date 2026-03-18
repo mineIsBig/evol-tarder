@@ -1,0 +1,28 @@
+# Walk-forward validation configuration
+
+# Purging and embargo to prevent data leakage
+purge_period: 24  # hours between train and test
+embargo_period: 12  # hours from test to train end
+
+# Window configuration
+train_window: 720  # hours (30 days)
+test_window: 168  # hours (7 days)
+step_size: 24  # hours (advance by 1 day)
+
+# Sample constraints
+min_train_samples: 500
+max_train_samples: 5000
+
+# Number of folds
+n_folds: 5
+
+# Scoring metric
+scoring: "sharpe"  # sharpe, sortino, calmar, omega
+
+# Early stopping
+early_stopping_rounds: 10
+early_stopping_patience: 3
+
+# Cross-validation
+cv_splits: 5
+cv_shuffle: false  # Time series should not be shuffled
