@@ -1,0 +1,11 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+inference_interval: 3600
+risk_check_interval: 300
+utc_reset_hour: 0
+model_refresh_interval: 86400
+disable_after_breach: true
+max_open_orders: 10
+slippage_model: "fixed"
+slippage_bps: 5
