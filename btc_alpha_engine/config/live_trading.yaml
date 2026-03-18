@@ -1,0 +1,30 @@
+live_trading_enabled: false
+paper_mode: true
+flatten_on_breach: true
+
+# Loop intervals
+inference_interval: 3600  # seconds (1 hour)
+risk_check_interval: 300  # seconds (5 minutes)
+utc_reset_hour: 0
+model_refresh_interval: 86400  # seconds (24 hours)
+
+# Trading settings
+order_type: "market"  # market, limit
+time_in_force: "GTC"  # GTC, IOC, FOK
+max_slippage_bps: 10.0
+
+# Position management
+enable_trailing_stops: false
+trailing_stop_pct: 0.02
+
+# Emergency settings
+emergency_flatten_timeout: 30  # seconds
+max_order_retries: 3
+
+# Health checks
+health_check_interval: 60  # seconds
+max_stale_data_seconds: 300  # 5 minutes
+
+# Telemetry
+enable_telemetry: true
+telemetry_interval: 300  # seconds
