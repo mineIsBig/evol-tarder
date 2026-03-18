@@ -1,0 +1,9 @@
+purge_period: 24
+embargo_period: 12
+train_window: 720
+test_window: 168
+step_size: 24
+min_train_samples: 500
+max_train_samples: 5000
+n_folds: 5
+scoring: "sharpe"

@@ -1,0 +1,19 @@
+coinglass:
+  base_url: "https://open-api.coinglass.com/public"
+  rate_limit: 100
+  timeout: 30
+  retry_attempts: 3
+  retry_backoff: 1.0
+  endpoints:
+    funding_ohlc: "futures/fundingRate/ohlc"
+    oi_ohlc: "futures/openInterest/ohlc"
+    liquidation_history: "futures/liquidation/history"
+    long_short_ratio: "futures/longShort/ohlc"
+    taker_buy_sell: "futures/takerBuySell/ohlc"
+
+hyperliquid:
+  testnet_url: "https://api.hyperliquid-testnet.xyz"
+  mainnet_url: "https://api.hyperliquid.xyz"
+  timeout: 10
+  retry_attempts: 3
+  retry_backoff: 0.5
